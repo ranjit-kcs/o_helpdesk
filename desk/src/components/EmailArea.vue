@@ -46,12 +46,20 @@
             {{ timeAgo(creation) }}
           </p>
         </Tooltip>
-        <Button variant="ghost" class="text-gray-700" @click="reply">
-          <ReplyIcon class="h-4 w-4" />
-        </Button>
-        <Button variant="ghost" class="text-gray-700" @click="replyAll">
-          <ReplyAllIcon class="h-4 w-4" />
-        </Button>
+        <Button
+          :tooltip="__('Reply')"
+          variant="ghost"
+          class="text-ink-gray-7"
+          :icon="ReplyIcon"
+          @click="reply"
+        />
+        <Button
+          :tooltip="__('Reply All')"
+          variant="ghost"
+          :icon="ReplyAllIcon"
+          class="text-ink-gray-7"
+          @click="replyAll"
+        />
         <Dropdown
           v-if="showSplitOption"
           :placement="'right'"
@@ -107,14 +115,14 @@
 <script setup lang="ts">
 import { AttachmentItem } from "@/components";
 import { useScreenSize } from "@/composables/screen";
+import { useAuthStore } from "@/stores/auth";
 import { dateFormat, dateTooltipFormat, timeAgo } from "@/utils";
 import { Dropdown } from "frappe-ui";
+import { storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 import LucideSplit from "~icons/lucide/split";
 import { ReplyAllIcon, ReplyIcon } from "./icons";
 import TicketSplitModal from "./ticket/TicketSplitModal.vue";
-import { useAuthStore } from "@/stores/auth";
-import { storeToRefs } from "pinia";
 
 const props = defineProps({
   activity: {
